@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`replay > matches the golden trace 1`] = `
+[
+  {
+    "input": "add 2 and 2",
+    "kind": "run_start",
+    "seq": 0,
+    "tools": [
+      "add",
+      "fail",
+    ],
+    "v": 1,
+  },
+  {
+    "kind": "model_step",
+    "modelStep": {
+      "callId": "c1",
+      "input": {
+        "a": 2,
+        "b": 2,
+      },
+      "tool": "add",
+      "type": "tool_call",
+    },
+    "seq": 1,
+    "step": 1,
+    "v": 1,
+  },
+  {
+    "callId": "c1",
+    "kind": "tool_result",
+    "ok": true,
+    "output": 4,
+    "seq": 2,
+    "step": 1,
+    "tool": "add",
+    "v": 1,
+  },
+  {
+    "kind": "model_step",
+    "modelStep": {
+      "callId": "c2",
+      "input": {},
+      "tool": "fail",
+      "type": "tool_call",
+    },
+    "seq": 3,
+    "step": 2,
+    "v": 1,
+  },
+  {
+    "callId": "c2",
+    "error": "boom",
+    "errorKind": "exception",
+    "kind": "tool_result",
+    "ok": false,
+    "seq": 4,
+    "step": 2,
+    "tool": "fail",
+    "v": 1,
+  },
+  {
+    "kind": "model_step",
+    "modelStep": {
+      "output": {
+        "sum": 4,
+      },
+      "type": "final",
+    },
+    "seq": 5,
+    "step": 3,
+    "v": 1,
+  },
+  {
+    "kind": "run_end",
+    "output": {
+      "sum": 4,
+    },
+    "seq": 6,
+    "status": "completed",
+    "steps": 3,
+    "v": 1,
+  },
+]
+`;
